@@ -18,6 +18,7 @@ enterprise = [] # zkturbo-enterprise dependency would go here
 cuda = ["cuda-sys"]
 opencl = ["opencl3"]
 parallel = ["rayon"]
+cuda-sys = ["dep:cuda-sys"]
 
 [dependencies]
 # Core
@@ -62,9 +63,5 @@ rstest = { workspace = true }
 rand = { workspace = true }
 
 [[bench]]
-name = "groth16"
-harness = false
-
-[[bench]]
-name = "plonk"
+name = "groth16_benchmark"
 harness = false

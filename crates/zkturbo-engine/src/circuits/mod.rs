@@ -1,5 +1,6 @@
 use ark_ff::Field;
 use ark_relations::r1cs::{ConstraintSynthesizer, ConstraintSystemRef, SynthesisError};
+use ark_relations::lc;
 
 pub mod age_verification;
 pub mod merkle_tree;

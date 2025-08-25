@@ -3,6 +3,7 @@ use ark_groth16::{Groth16, PreparedVerifyingKey, Proof, ProvingKey, VerifyingKey
 use ark_relations::r1cs::{ConstraintSynthesizer, ConstraintSystem};
 use ark_serialize::{CanonicalDeserialize, CanonicalSerialize};
 use ark_std::rand::{CryptoRng, RngCore};
+use ark_snark::{CircuitSpecificSetupSNARK, SNARK};
 
 use crate::{Result, ZkTurboError};
 
@@ -40,7 +41,7 @@ impl<E: Pairing> Groth16Engine<E> {
     ) -> Result<bool> {
         let pvk = PreparedVerifyingKey::from(verifying_key.clone());
         
-        Groth16::<E>::verify_with_prepared_verifying_key(&pvk, public_inputs, proof)
+        Groth16::<E>::verify_with_processed_vk(&pvk, public_inputs, proof)
             .map_err(|e| ZkTurboError::VerificationError(e.to_string()))
     }
     
@@ -49,7 +50,7 @@ impl<E: Pairing> Groth16Engine<E> {
         public_inputs: &[E::ScalarField],
         proof: &Proof<E>,
     ) -> Result<bool> {
-        Groth16::<E>::verify_with_prepared_verifying_key(prepared_vk, public_inputs, proof)
+        Groth16::<E>::verify_with_processed_vk(prepared_vk, public_inputs, proof)
             .map_err(|e| ZkTurboError::VerificationError(e.to_string()))
     }
 }

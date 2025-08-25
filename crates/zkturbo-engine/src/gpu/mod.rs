@@ -1,4 +1,5 @@
 #[cfg(feature = "cuda")]
+#[allow(unsafe_code)]
 pub mod cuda;
 
 #[cfg(feature = "opencl")]
@@ -18,11 +19,16 @@ pub trait GpuBackend {
     fn get_device_info(&self) -> DeviceInfo;
 }
 
+/// Information about a GPU device
 #[derive(Debug, Clone)]
 pub struct DeviceInfo {
+    /// Device name
     pub name: String,
+    /// Total memory in bytes
     pub memory: usize,
+    /// Number of compute units
     pub compute_units: usize,
+    /// Maximum threads per block
     pub max_threads: usize,
 }
 

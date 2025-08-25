@@ -37,11 +37,11 @@ pub fn compute_domain_size(num_constraints: usize) -> usize {
 }
 
 #[cfg(feature = "parallel")]
-pub fn parallel_compute<T, F>(data: &[T], f: F) -> Vec<T::Output>
+pub fn parallel_compute<T, F, O>(data: &[T], f: F) -> Vec<O>
 where
     T: Send + Sync,
-    F: Fn(&T) -> T::Output + Send + Sync,
-    T::Output: Send,
+    F: Fn(&T) -> O + Send + Sync,
+    O: Send,
 {
     use rayon::prelude::*;
     data.par_iter().map(f).collect()
