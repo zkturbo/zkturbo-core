@@ -1,0 +1,85 @@
+[workspace]
+members = [
+    "crates/zkturbo-engine",
+    "crates/zkturbo-cli",
+    "crates/zkturbo-api",
+    "crates/zkturbo-sdk",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+authors = ["ZK Turbo Team <team@zkturbo.io>"]
+edition = "2021"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/zkturbo/zkturbo-core"
+homepage = "https://zkturbo.io"
+documentation = "https://docs.zkturbo.io"
+keywords = ["zero-knowledge", "zk-proof", "cryptography", "gpu", "acceleration"]
+categories = ["cryptography", "mathematics"]
+
+[workspace.dependencies]
+# Core dependencies
+tokio = { version = "1.35", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+thiserror = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+clap = { version = "4.0", features = ["derive", "env"] }
+
+# Cryptography
+ark-ff = "0.4"
+ark-ec = "0.4"
+ark-poly = "0.4"
+ark-serialize = "0.4"
+ark-std = "0.4"
+ark-bls12-381 = "0.4"
+ark-bn254 = "0.4"
+ark-groth16 = "0.4"
+ark-relations = "0.4"
+ark-snark = "0.4"
+
+# Networking
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+hyper = "1.0"
+
+# Utils
+rayon = "1.8"
+num_cpus = "1.16"
+bincode = "1.3"
+hex = "0.4"
+base64 = "0.21"
+rand = "0.8"
+sha2 = "0.10"
+blake3 = "1.5"
+
+# Testing
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.4"
+rstest = "0.18"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+
+[profile.bench]
+inherits = "release"
+
+[profile.dev]
+opt-level = 0
+debug = true
+split-debuginfo = "unpacked"
+
+[profile.test]
+opt-level = 1
+debug = true
+
+# Conditional enterprise dependency (commented out for open source)
+# [patch.crates-io]
+# zkturbo-enterprise = { git = "ssh://git@github.com/zkturbo/zkturbo-enterprise.git", branch = "main" }

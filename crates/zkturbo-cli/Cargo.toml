@@ -1,0 +1,56 @@
+[package]
+name = "zkturbo-cli"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Command-line interface for ZK Turbo proof engine"
+
+[[bin]]
+name = "zkturbo"
+path = "src/main.rs"
+
+[dependencies]
+zkturbo-engine = { path = "../zkturbo-engine" }
+
+# CLI
+clap = { workspace = true }
+clap_complete = "4.4"
+
+# Async runtime
+tokio = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Serialization
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+# Utils
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+hex = { workspace = true }
+base64 = { workspace = true }
+
+# File handling
+dirs = "5.0"
+toml = "0.8"
+
+# Progress bars
+indicatif = "0.17"
+console = "0.15"
+
+# Table output
+comfy-table = "7.1"
+
+[dev-dependencies]
+tempfile = "3.8"
+assert_cmd = "2.0"
+predicates = "3.0"

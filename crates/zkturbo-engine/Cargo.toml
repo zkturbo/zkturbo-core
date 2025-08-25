@@ -1,0 +1,70 @@
+[package]
+name = "zkturbo-engine"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "High-performance zero-knowledge proof engine with GPU acceleration"
+
+[features]
+default = ["open-source", "parallel"]
+open-source = []
+enterprise = [] # zkturbo-enterprise dependency would go here
+cuda = ["cuda-sys"]
+opencl = ["opencl3"]
+parallel = ["rayon"]
+
+[dependencies]
+# Core
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+# Cryptography
+ark-ff = { workspace = true }
+ark-ec = { workspace = true }
+ark-poly = { workspace = true }
+ark-serialize = { workspace = true }
+ark-std = { workspace = true }
+ark-bls12-381 = { workspace = true }
+ark-bn254 = { workspace = true }
+ark-groth16 = { workspace = true }
+ark-relations = { workspace = true }
+ark-snark = { workspace = true }
+
+# Parallel processing
+rayon = { workspace = true, optional = true }
+num_cpus = { workspace = true }
+
+# Serialization
+bincode = { workspace = true }
+hex = { workspace = true }
+
+# Hashing
+sha2 = { workspace = true }
+blake3 = { workspace = true }
+
+# GPU (optional)
+cuda-sys = { version = "0.2", optional = true }
+opencl3 = { version = "0.9", optional = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+proptest = { workspace = true }
+rstest = { workspace = true }
+rand = { workspace = true }
+
+[[bench]]
+name = "groth16"
+harness = false
+
+[[bench]]
+name = "plonk"
+harness = false

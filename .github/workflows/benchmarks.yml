@@ -1,0 +1,82 @@
+name: Benchmarks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 0 * * *'  # Daily at midnight UTC
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  benchmark:
+    name: Performance Benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+      
+      - name: Cache dependencies
+        uses: Swatinem/rust-cache@v2
+      
+      - name: Run benchmarks
+        run: cargo bench --workspace --no-fail-fast | tee benchmark_results.txt
+      
+      - name: Store benchmark results
+        uses: actions/upload-artifact@v3
+        with:
+          name: benchmark-results
+          path: benchmark_results.txt
+      
+      - name: Store Criterion results
+        uses: actions/upload-artifact@v3
+        with:
+          name: criterion-results
+          path: target/criterion
+      
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const results = fs.readFileSync('benchmark_results.txt', 'utf8');
+            const summary = results.split('\n').slice(0, 20).join('\n');
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## Benchmark Results\n\`\`\`\n${summary}\n\`\`\`\n[Full results](https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`
+            })
+
+  gpu-benchmark:
+    name: GPU Benchmarks
+    runs-on: [self-hosted, gpu]
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+      
+      - name: Setup CUDA
+        run: |
+          export CUDA_HOME=/usr/local/cuda
+          export PATH=$PATH:$CUDA_HOME/bin
+          nvidia-smi
+      
+      - name: Run GPU benchmarks
+        run: cargo bench --features cuda --workspace
+      
+      - name: Store GPU benchmark results
+        uses: actions/upload-artifact@v3
+        with:
+          name: gpu-benchmark-results
+          path: target/criterion
